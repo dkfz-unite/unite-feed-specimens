@@ -75,7 +75,7 @@ a submission whose parent exists nowhere must fail. Never create placeholder
 parents (unlike donors), because parents can have parents. Current code writes
 rows in file order and `SpecimenRepositoryBase.FindParent` throws
 `NotFoundException`, so the submission is retried every cycle and blocks the
-queue (Jira UND-1073). Parents of another type arrive through another task
+queue (dkfz-unite/unite-tracking#88). Parents of another type arrive through another task
 type; `SubmissionsWorker` runs MAT, LNE, ORG, XEN in this order, one task per
 type per cycle.
 
@@ -98,5 +98,5 @@ to `main`.
 
 ### Known issues
 
-Defects are tracked in the private Jira; see the shared
+Defects are tracked in the private `dkfz-unite/unite-tracking`; see the shared
 [Track defects](../unite-meta/AGENTS.md#track-defects).
