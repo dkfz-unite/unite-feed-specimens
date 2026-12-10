@@ -44,8 +44,11 @@ There are no test projects.
 
 ### Build and run
 
+All projects target .NET 11 (`net11.0`) and the Dockerfile uses the
+`aspnet:11.0`/`sdk:11.0` images, so local builds need the .NET 11 SDK.
+
 ```sh
-dotnet build Unite.Specimens.Feed.sln
+dotnet build Unite.Specimens.Feed.slnx
 dotnet run --project Unite.Specimens.Feed.Web --launch-profile Unite.Specimens.Feed.Web
 ```
 
@@ -75,7 +78,7 @@ a submission whose parent exists nowhere must fail. Never create placeholder
 parents (unlike donors), because parents can have parents. Current code writes
 rows in file order and `SpecimenRepositoryBase.FindParent` throws
 `NotFoundException`, so the submission is retried every cycle and blocks the
-queue (Jira UND-1073). Parents of another type arrive through another task
+queue (dkfz-unite/unite-tracking#88). Parents of another type arrive through another task
 type; `SubmissionsWorker` runs MAT, LNE, ORG, XEN in this order, one task per
 type per cycle.
 
@@ -87,9 +90,8 @@ project `Other` (public), as in the other feeds.
 
 ### Shared libraries
 
-`Unite.Data.Context` 12.11.0, `Unite.Indices.Context` 13.10.0 (latest
-13.10.20), `Unite.Cache` 1.0.0 (latest 1.3.0), `Unite.Essentials` 1.4.0 (latest
-1.6.0), `Unite.Essentials.Tsv` 4.2.0.
+`Unite.Data.Context` 13.0.0, `Unite.Indices.Context` 14.0.0, `Unite.Cache` 2.0.0,
+`Unite.Essentials` 2.0.0 (the .NET 11 versions), `Unite.Essentials.Tsv` 4.2.0.
 
 ### CI
 
@@ -98,5 +100,5 @@ to `main`.
 
 ### Known issues
 
-Defects are tracked in the private Jira; see the shared
+Defects are tracked in the private `dkfz-unite/unite-tracking`; see the shared
 [Track defects](../unite-meta/AGENTS.md#track-defects).

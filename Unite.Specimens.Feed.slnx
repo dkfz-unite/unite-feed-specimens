@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Unite.Specimens.Feed.Web/Unite.Specimens.Feed.Web.csproj" />
+  <Project Path="Unite.Specimens.Feed/Unite.Specimens.Feed.csproj" />
+  <Project Path="Unite.Specimens.Indices/Unite.Specimens.Indices.csproj" />
+</Solution>
